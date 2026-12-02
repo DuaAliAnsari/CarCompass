@@ -46,6 +46,7 @@ recorded GitHub review, so they show "—".
 | Live Render service, live URL + deployed cURL, `/stats` docs, Project Focus text, RUNBOOK redeploy/rollback update | Dua Ali Ansari | Sagar Lekhraj | `docs/m2-docs` (PR #14) |
 | Product UI polish: CarC + compass + mpass brand, live “Model ready” pulse, chevron CTAs, Cruiser live-preview crop, predictor actions | Sagar Lekhraj | — | `fix/progress-bar-ui` (PR #15) |
 | Guide / milestones dashboard: progress % bars, SaaS feature cards, metric tiles, requirement boxes; drop unused Templates mock | Sagar Lekhraj | — | `fix/progress-bar-ui` (PR #16) |
+| Final: canary release controller (`src/canary.py`), `/canary/*` endpoints, `/canary` dashboard, canary tests, image-level canary (`deploy/canary/`), `canary_traffic.py`, README Project Focus and RUNBOOK §8 | Dua Ali Ansari | _reviewer: add the teammate who approves the PR_ | _add branch / PR_ (suggested `feat/canary-release`) |
 | _Fatima Arif: add your M2 task(s) here (review, docs, tests or deploy help), with branch / PR_ | Fatima Arif | | |
 
 ## Working agreement

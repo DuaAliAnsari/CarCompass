@@ -14,6 +14,7 @@ const GUIDE_PATHS = new Set([
   "/milestones",
   "/stats",
   "/metrics",
+  "/canary",
 ]);
 
 const path = location.pathname.replace(/\/$/, "") || "/";

@@ -1,0 +1,52 @@
+{
+  "dropped_missing": 4763,
+  "dropped_out_of_range": 140,
+  "engine_set_to_missing": 230,
+  "schema_check": "passed",
+  "dropped_low_mileage": 9589,
+  "dropped_rare_model": 466,
+  "listings_with_city_grouped": 425,
+  "rows_in": 151875,
+  "dropped_duplicates": 3780,
+  "rows_out": 133137,
+  "rows_pre_2010": 42431,
+  "rows_2010_and_later": 90706,
+  "train_rows": 106596,
+  "test_rows": 26541,
+  "seed": 42,
+  "rows_in_by_source": {
+    "pakwheels_2022": 89956,
+    "pakistan_used_cars": 61919
+  },
+  "rows_out_by_source": {
+    "pakwheels_2022": 74552,
+    "pakistan_used_cars": 58585
+  },
+  "test_rows_by_source": {
+    "pakwheels_2022": 14982,
+    "pakistan_used_cars": 11559
+  },
+  "price_agreement": {
+    "pakwheels_2022": {
+      "base": "pakistan_used_cars",
+      "groups_compared": 1145,
+      "median_price_ratio": 0.813,
+      "share_within_tolerance": 0.331,
+      "sources_agree": false
+    }
+  },
+  "price_rescale_factors": {
+    "pakwheels_2022": 1.2346
+  },
+  "price_agreement_after_rescale": {
+    "pakwheels_2022": {
+      "base": "pakistan_used_cars",
+      "groups_compared": 1011,
+      "median_price_ratio": 1.0,
+      "share_within_tolerance": 0.793,
+      "sources_agree": true
+    }
+  },
+  "train_hash": "d3a726348e1c",
+  "test_hash": "6a75712d005b"
+}

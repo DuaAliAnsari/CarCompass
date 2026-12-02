@@ -50,4 +50,14 @@ curl -fs "$URL/" | grep -qi "CarCompass" || fail "home page at / not served"
 curl -fs "$URL/demo" | grep -qi "Milestone" || fail "demo page at /demo not served"
 curl -fs "$URL/metrics" | grep -q '"request_count"' || fail "/metrics not working"
 
-echo "PASS: $IMAGE serves a model; /health, /predict, /explain, /, /demo, /metrics OK"
+# Canary: the status endpoint answers, and the candidate model really loads in the image
+curl -fs "$URL/canary/status" | grep -q '"state"' || fail "/canary/status not working"
+cand=$(curl -fs -X POST "$URL/predict" -H "Content-Type: application/json" \
+  -H "X-Canary-Force: candidate" -d "$CAR") || fail "forced candidate /predict did not return 200"
+echo "candidate: $cand"
+echo "$cand" | grep -q '"variant":"candidate"' || fail "candidate model not loaded (canary disabled)"
+curl -fs -X POST "$URL/predict" -H "Content-Type: application/json" \
+  -H "X-Canary-Force: stable" -d "$CAR" | grep -q '"variant":"stable"' \
+  || fail "forced stable /predict did not answer as stable"
+
+echo "PASS: $IMAGE serves a model; /health, /predict, /explain, /, /demo, /metrics, canary OK"

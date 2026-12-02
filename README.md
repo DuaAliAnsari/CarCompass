@@ -271,11 +271,17 @@ so the residual method was kept.
 | `POST /explain` | same plus the model's top factors |
 | `GET /models` | the models being served, their years, versions and test MAE (+ WSP experiment summary) |
 | `GET /health` | liveness check, models served, `wsp_loaded` |
-| `GET /stats` | request count, average latency, errors (alias of `/metrics`) |
+| `GET /stats` | request count, average latency, errors, canary block (alias of `/metrics`) |
+| `GET /canary/status` | canary state, traffic split, per-variant latency / errors / accuracy |
+| `POST /canary/feedback` | report the real price for a `request_id` so each variant's error is scored |
+| `POST /canary/weight`, `/promote`, `/rollback`, `/reset` | change the release (header `X-Admin-Token`) |
 | `GET /metrics` | same data as `/stats` |
 | `GET /docs` | auto-generated API docs |
 
 The estimate form can switch to the **WSP experiment** predictor (`predictor=wsp`): a blend that beat the global LightGBM champion on the held-out test set (~361k vs ~370k MAE). Production default remains the routed LightGBM system.
+
+`/predict` and `/explain` return `variant` (`stable` or `candidate`) and a `request_id`, plus the
+headers `X-Canary-Variant` and `X-Request-Id`. The canary page is `/canary`.
 
 The same process serves the site: `/` estimate, `/experiments` the recorded comparison, `/system` the loaded models, `/pipeline` the system design, `/demo` the Milestone 1 checks. The design notes are in `design/SYSTEM_DESIGN.md` and `design/UI.md`.
 
@@ -291,33 +297,78 @@ make lint    # ruff
 
 ## Project Focus
 
-**Focus: model comparison and experimentation (MLflow), then canary deployment of a
-candidate model.**
+**Focus: canary deployment of a candidate model, backed by model comparison and
+experimentation (MLflow).**
 
 **Why it suits CarCompass.** Used-car pricing has no single obvious model: the data is
-noisy, two sources are merged, and newer cars behave differently from old ones. Choosing
-a model honestly (on validation rows, with a size limit) matters more here than extra
-infrastructure, and a wrong model is cheap to test on a small share of traffic before it
-replaces the stable one.
+noisy, two sources are merged, and newer cars behave differently from old ones. Offline
+scores come from a held-out split, but real listings drift, so a new model is cheap to
+test on a small share of traffic before it replaces the stable one, and cheap to undo.
 
-**What is built (Milestone 2).**
+**What is built.**
 - Five model families with twelve runs each, logged in MLflow; champions are chosen on
   validation MAE and the test set is used only for reporting (`reports/model_comparison.md`).
-- A routed system in production: LightGBM default plus a 2010+ specialist.
-- A weight-space programming (WSP) experiment: soups, distillation and a blend compared
-  against the champion (`reports/wsp_comparison.md`, pages `/experiments` and `/wsp`).
-  The home page reports the routed system's test MAE; `/wsp` reports the WSP blend against
-  its own champion baseline, so the two numbers differ on purpose.
+- A routed system in production: LightGBM default plus a 2010+ specialist. This is the
+  **stable** variant.
+- A weight-space programming (WSP) blend (0.8 · LightGBM + 0.2 · WSP neural net). This is
+  the **candidate** variant (`reports/wsp_comparison.md`, pages `/experiments` and `/wsp`).
+- **A canary release controller** (`src/canary.py`, wired into `src/app.py`):
+  - *Traffic split.* `CANARY_WEIGHT` (default 10) percent of routed requests go to the
+    candidate. The variant is chosen by hashing the `X-Client-Id` header (or a random id),
+    so one client always sees the same model, and raising the weight only adds clients.
+  - *Per-variant monitoring.* Requests, errors, average and p95 latency for each variant at
+    `GET /canary/status`, also inside `/stats`, on the `/canary` dashboard and in the JSON
+    request log (`variant` field).
+  - *Shadow comparison.* For each request the candidate answers, the stable model also
+    prices the car, and the relative gap is tracked (`mean_divergence_pct`).
+  - *Accuracy feedback.* `POST /canary/feedback` with the real price of a `request_id` scores
+    the variant that answered (MAE in PKR and MAPE), so the two models can be compared on
+    real listings, not only on the offline split.
+  - *Safe failure.* If the candidate raises, the user still gets the stable answer
+    (`canary_fallback: true`) and the failure counts against the candidate.
+  - *Automatic rollback.* After at least 20 candidate requests, the canary rolls back by
+    itself if the candidate error rate exceeds 5%, its average latency exceeds
+    3 x stable + 100 ms, or its mean price gap to stable exceeds 35%
+    (`Guardrails` in `src/canary.py`, overridable with `CANARY_*` environment variables).
+  - *Promote / roll back.* `POST /canary/promote` makes the candidate answer everyone,
+    `POST /canary/rollback` sends everyone back to stable, `POST /canary/weight` starts a new
+    canary at another share. All need `X-Admin-Token` equal to the host's `CANARY_ADMIN_TOKEN`
+    secret; without that variable the endpoints answer 403.
+- **Image-level canary** (`deploy/canary/`): two image tags (stable, candidate) behind an
+  nginx gateway that splits 90/10, for showing a rollout and rollback of whole releases
+  (`make canary-up`).
 
-**What comes next (final submission).** A canary release of a candidate model next to the
-stable one: two image tags (stable and candidate), a small traffic share (for example 10%)
-sent to the candidate, and a comparison of `/stats` (latency, errors) and prediction error
-before promoting the candidate or rolling back with the RUNBOOK. Drift checks on incoming
-`year` and `mileage` are a stretch goal.
+**What the canary decides, and what it does not.** On the offline test set the WSP blend
+scored 361,474 PKR MAE against 370,313 for the global LightGBM champion
+(`models/wsp_best.json`). That score belongs to the offline blend that used a LightGBM
+soup. The served candidate is an approximation (the global champion blended with the WSP
+neural net, `served_mode: champion_x_wsp_approx` in `/models`), so it has no test score of
+its own. That is the reason to canary it: latency, errors, the gap to stable and, once real
+prices are reported through `/canary/feedback`, its error on live traffic are measured
+before anyone promotes it. Feedback needs real prices; with a handful of reports the MAE
+numbers are noisy, so promote on evidence, not on the first few.
 
-**How it is demonstrated.** The experiments page and MLflow run table for the comparison,
-the live `/stats` counters for the deployed service, and the RUNBOOK rollback to a
-previous image tag.
+**How it is demonstrated.**
+1. Open `/canary` (or `curl $URL/canary/status`): state `canary`, weight 10%.
+2. `make canary-traffic URL=$URL N=200` (or the **Send 20 calls** button): about 10% of calls
+   are answered by the candidate; compare the per-variant latency and errors.
+3. Report a few real prices with `/canary/feedback` and compare each variant's MAE.
+4. Break the candidate on purpose (for example set `CANARY_MAX_DIVERGENCE=0.001` and
+   restart): the guardrail rolls back and `/canary/status` shows the reason.
+5. Promote with `POST /canary/promote`, or roll back with `POST /canary/rollback`.
+   Rolling back whole image tags is in `RUNBOOK.md`.
+
+```bash
+URL=https://carcompass-51ei.onrender.com
+curl -s $URL/canary/status
+curl -s -X POST $URL/predict -H "Content-Type: application/json" -H "X-Client-Id: demo-1" \
+  -d '{"make":"Toyota","model":"Corolla","year":2016,"mileage":75000}'   # note variant + request_id
+curl -s -X POST $URL/canary/feedback -H "Content-Type: application/json" \
+  -d '{"request_id":"<id from above>","actual_price_pkr":4200000}'
+curl -s -X POST $URL/canary/rollback -H "X-Admin-Token: $CANARY_ADMIN_TOKEN"
+```
+
+Drift checks on incoming `year` and `mileage` remain a stretch goal.
 
 ## Docker
 
@@ -395,6 +446,8 @@ version.
 | README: deploy steps, live URL (or shutdown note), deployed cURL, Project Focus | **Done** | Deployment and Project Focus sections |
 | CONTRIBUTION.md M2 table + reflections | **Partial** | Table filled; Fatima M2 reflection still placeholder |
 | Tag `v2.0-milestone2` | **Open** | Create after this PR is merged (`RUNBOOK.md` §1), then mark Done |
+| Final: canary release (project focus) | **Done** | `src/canary.py`, `/canary`, `tests/test_canary*.py`, `deploy/canary/` |
+| Final: tag `v3.0-final`, CI green on it, live canary on Render | **Open** | tag after merge (`RUNBOOK.md` §1 and §8); set `CANARY_ADMIN_TOKEN` on Render |
 
 ## Project status
 
@@ -410,6 +463,8 @@ version.
 - [x] **M2 monitoring:** `/stats` (alias of `/metrics`) + structured logs + `/demo`
 - [x] **M2 runbook:** redeploy and rollback steps in `RUNBOOK.md`
 - [x] **M2 live host:** deployed on Render, https://carcompass-51ei.onrender.com
+- [x] **Final focus:** canary release with guardrails, dashboard, feedback scoring and tests
+- [ ] **Final tag:** merge, then tag `v3.0-final` and check CI is green on it
 - [ ] **M2 Fatima reflection:** fill the placeholder in `CONTRIBUTION.md`
 - [ ] **M2 tag:** create and push `v2.0-milestone2` after the live URL is confirmed
 
@@ -417,14 +472,15 @@ version.
 
 ```
 src/            prepare_data.py, prepare_multi.py, train.py, train_families.py,
-                train_wsp.py, model_router.py, model_utils.py, app.py
+                train_wsp.py, model_router.py, model_utils.py, canary.py, app.py
 tests/          pytest files
 configs/        schema.yaml / schema_b.yaml (column mapping), train.yaml (experiments),
                 model_families.yaml (families), routing.yaml (routing rules)
 reports/        data quality reports, model_comparison.md, wsp_comparison.md
 data/sample/    small synthetic sample only
 deploy/models/  served models copied into the Docker image (committed)
-scripts/        Docker smoke test and helper scripts
+deploy/canary/  two-image canary: docker-compose + nginx 90/10 split
+scripts/        Docker smoke test, canary_traffic.py and helper scripts
 design/         system design notes
 render.yaml     Render blueprint (Docker, health check /health)
 models/         trained artifacts (git-ignored)
