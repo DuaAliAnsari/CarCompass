@@ -4,7 +4,7 @@ TAG := dev
 RAW_A := data/raw/pakistan_used_cars.csv
 RAW_B := data/raw/usedCars.json
 
-.PHONY: setup prepare train prepare-real train-real prepare-multi train-multi train-wsp export-models run test lint format mlflow-ui docker-build docker-run docker-smoke all
+.PHONY: setup prepare train prepare-real train-real prepare-multi train-multi train-wsp export-models run test lint format mlflow-ui docker-build docker-run docker-smoke canary-traffic canary-up canary-down all
 
 setup:
 	python3.11 -m venv .venv || python3 -m venv .venv
@@ -68,5 +68,19 @@ docker-run:
 # Build, start, check /health and /predict, stop. Same check as the CI build job.
 docker-smoke: docker-build
 	sh scripts/docker_smoke_test.sh $(IMAGE):$(TAG)
+
+# Canary release demo. canary-traffic: send calls and print the split + per-variant stats
+# (URL=https://... for the deployed service). canary-up/down: two image tags behind nginx
+# on http://localhost:8080 (build carcompass:stable and carcompass:candidate first).
+URL := http://localhost:8000
+N := 100
+canary-traffic:
+	$(PY) scripts/canary_traffic.py $(URL) --n $(N)
+
+canary-up:
+	docker compose -f deploy/canary/docker-compose.yml up -d
+
+canary-down:
+	docker compose -f deploy/canary/docker-compose.yml down
 
 all: setup train test

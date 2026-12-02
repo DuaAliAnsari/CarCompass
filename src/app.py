@@ -1,8 +1,10 @@
-"""FastAPI service: /health, /metrics, /models, /options, /predict, /explain.
+"""FastAPI service: /health, /metrics, /models, /options, /predict, /explain, /canary.
 
 Each request is answered by the price model the router picks for the car's year
-(see src/model_router.py and models/manifest.json). The site in src/static/ is
-served at /, /guide, /experiments, /wsp, /milestones, /system, /pipeline and /demo.
+(see src/model_router.py and models/manifest.json). A small share of routed requests
+goes to a candidate model instead (canary release, see src/canary.py and /canary).
+The site in src/static/ is served at /, /guide, /experiments, /wsp, /milestones,
+/system, /pipeline, /demo and /canary.
 API docs are at /docs. /stats aliases /metrics (JSON for API clients; HTML dashboard in browsers).
 
 Run:  uvicorn src.app:app --reload
@@ -12,15 +14,18 @@ from __future__ import annotations
 import json
 import logging
 import os
+import secrets
 import time
+import uuid
 from pathlib import Path
 from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src.canary import CANDIDATE, STABLE, CanaryController
 from src.model_router import ModelRouter
 from src.model_utils import CATEGORICAL, max_year, predict_price
 from src.wsp_serve import WspExperiment
@@ -55,6 +60,17 @@ class PredictRequest(BaseModel):
     )
 
 
+class FeedbackRequest(BaseModel):
+    request_id: str = Field(min_length=1, max_length=64,
+                            description="request_id returned by /predict or /explain")
+    actual_price_pkr: float = Field(gt=0, le=10_000_000_000,
+                                    description="the price the car really sold or was listed for")
+
+
+class WeightRequest(BaseModel):
+    weight: float = Field(ge=0, le=100, description="share of routed traffic for the candidate, %")
+
+
 def default_version(router) -> str | None:
     if router is None:
         return None
@@ -80,7 +96,9 @@ def known_values(router) -> dict:
     return values
 
 
-def create_app(model_dir: str | None = None) -> FastAPI:
+def create_app(model_dir: str | None = None, candidate=None) -> FastAPI:
+    """``candidate`` is an optional callable(payload, defaults) -> result for the canary.
+    By default the candidate is the WSP blend loaded from the model directory."""
     app = FastAPI(title="CarCompass", version=APP_VERSION,
                   description="Used-car price estimation for Pakistan.")
     app.state.stats = {"requests": 0, "errors": 0, "total_latency": 0.0}
@@ -92,6 +110,12 @@ def create_app(model_dir: str | None = None) -> FastAPI:
     except FileNotFoundError:
         pass  # the service still starts; /predict answers 503 until a model exists
     app.state.wsp = WspExperiment.load(model_root)
+    app.state.candidate = candidate or (app.state.wsp.predict if app.state.wsp else None)
+    app.state.canary = CanaryController.from_env(
+        available=app.state.candidate is not None and app.state.router is not None,
+        candidate_name="wsp_experiment" if candidate is None
+        else getattr(candidate, "__name__", "candidate"),
+    )
 
     @app.middleware("http")
     async def track_requests(request: Request, call_next):
@@ -100,7 +124,7 @@ def create_app(model_dir: str | None = None) -> FastAPI:
         status = 500
         path = request.url.path
         # Keep /metrics and /stats identical snapshots; health is for probes.
-        count_traffic = path not in ("/metrics", "/stats", "/health")
+        count_traffic = path not in ("/metrics", "/stats", "/health", "/canary/status")
         try:
             response = await call_next(request)
             status = response.status_code
@@ -122,6 +146,7 @@ def create_app(model_dir: str | None = None) -> FastAPI:
                 "latency_ms": round(1000 * elapsed, 2),
                 "app_version": APP_VERSION,
                 "model_version": default_version(router),
+                "variant": getattr(request.state, "variant", None),
             }))
         if count_traffic and response.status_code >= 500:
             stats["errors"] += 1
@@ -132,10 +157,21 @@ def create_app(model_dir: str | None = None) -> FastAPI:
             raise HTTPException(status_code=503, detail="Model not loaded. Run `make train`.")
         return app.state.router
 
-    def estimate(req: PredictRequest):
+    def stable_estimate(payload: dict, year: int):
+        name, art = get_router().choose(year)
+        result = predict_price(art, payload)
+        result["selected_model"] = name
+        return result, art
+
+    def candidate_estimate(payload: dict):
+        router = get_router()
+        defaults = router.models[router.default_name].meta["defaults"]
+        return app.state.candidate(payload, defaults)
+
+    def estimate(req: PredictRequest, request: Request, response: Response):
         payload = req.model_dump()
         predictor = payload.pop("predictor", "routed")
-        if predictor == "wsp":
+        if predictor == "wsp":  # explicit lab request: bypasses the canary split
             wsp = app.state.wsp
             if wsp is None:
                 raise HTTPException(
@@ -145,9 +181,54 @@ def create_app(model_dir: str | None = None) -> FastAPI:
             defaults = get_router().models[get_router().default_name].meta["defaults"]
             result = wsp.predict(payload, defaults)
             return result, None
-        name, art = get_router().choose(req.year)
-        result = predict_price(art, payload)
-        result["selected_model"] = name
+
+        router = get_router()  # 503 when no model is loaded
+        canary = app.state.canary
+        client_key = request.headers.get("x-client-id") or uuid.uuid4().hex
+        forced = (request.headers.get("x-canary-force") or "").strip().lower() or None
+        variant = canary.route(client_key, forced)
+        fell_back = False
+        result = art = None
+
+        if variant == CANDIDATE:
+            started = time.perf_counter()
+            try:
+                result = candidate_estimate(payload)
+            except Exception:
+                # The user still gets an answer: stable takes over and the failure counts
+                # against the candidate (and can trigger the automatic rollback).
+                canary.record(CANDIDATE, time.perf_counter() - started, error=True)
+                canary.record_fallback()
+                fell_back, variant = True, STABLE
+            else:
+                canary.record(CANDIDATE, time.perf_counter() - started)
+                art = router.models[router.default_name]  # for /explain's factor list
+                try:  # shadow check: how far is the candidate from what stable would say
+                    shadow, _ = stable_estimate(payload, req.year)
+                    base = max(shadow["estimated_price_pkr"], 1)
+                    canary.record_divergence(
+                        (result["estimated_price_pkr"] - shadow["estimated_price_pkr"]) / base)
+                except Exception:
+                    pass
+
+        if variant == STABLE:
+            started = time.perf_counter()
+            try:
+                result, art = stable_estimate(payload, req.year)
+            except Exception:
+                canary.record(STABLE, time.perf_counter() - started, error=True)
+                raise
+            canary.record(STABLE, time.perf_counter() - started)
+
+        request_id = uuid.uuid4().hex[:16]
+        canary.remember(request_id, variant, result["estimated_price_pkr"])
+        result["variant"] = variant
+        result["request_id"] = request_id
+        if fell_back:
+            result["canary_fallback"] = True
+        request.state.variant = variant
+        response.headers["X-Canary-Variant"] = variant
+        response.headers["X-Request-Id"] = request_id
         return result, art
 
     @app.get("/health")
@@ -161,6 +242,7 @@ def create_app(model_dir: str | None = None) -> FastAPI:
             "models_served": sorted(router.models) if router else [],
             "wsp_loaded": wsp is not None,
             "wsp": wsp.describe() if wsp else None,
+            "canary": app.state.canary.summary(),
             "app_version": APP_VERSION,
         }
 
@@ -184,6 +266,7 @@ def create_app(model_dir: str | None = None) -> FastAPI:
             "avg_latency_ms": round(1000 * stats["total_latency"] / count, 2) if count else 0.0,
             "app_version": APP_VERSION,
             "model_version": default_version(app.state.router),
+            "canary": app.state.canary.snapshot(),
         }
 
     @app.get("/metrics")
@@ -246,6 +329,10 @@ def create_app(model_dir: str | None = None) -> FastAPI:
     def demo_page():
         return page("demo.html")
 
+    @app.get("/canary", include_in_schema=False)
+    def canary_page():
+        return page("canary.html")
+
     app.mount("/assets", StaticFiles(directory=STATIC_DIR), name="assets")
 
     @app.get("/models")
@@ -260,12 +347,12 @@ def create_app(model_dir: str | None = None) -> FastAPI:
         return known_values(get_router())
 
     @app.post("/predict")
-    def predict(req: PredictRequest):
-        return estimate(req)[0]
+    def predict(req: PredictRequest, request: Request, response: Response):
+        return estimate(req, request, response)[0]
 
     @app.post("/explain")
-    def explain(req: PredictRequest):
-        result, art = estimate(req)
+    def explain(req: PredictRequest, request: Request, response: Response):
+        result, art = estimate(req, request, response)
         if art is None:
             exp = result.get("experiment") or {}
             result["top_factors"] = []
@@ -276,8 +363,64 @@ def create_app(model_dir: str | None = None) -> FastAPI:
             )
             return result
         result["top_factors"] = art.meta["importances"][:5]
-        result["note"] = "Factors are the model's overall feature importance, not per-car."
+        if result.get("variant") == CANDIDATE:
+            result["note"] = (
+                "Canary candidate: factors are the LightGBM part's overall feature "
+                "importance, not per-car. The candidate also blends a neural network."
+            )
+        else:
+            result["note"] = "Factors are the model's overall feature importance, not per-car."
         return result
+
+    # ---- canary release -------------------------------------------------------------
+    def require_admin(x_admin_token: Optional[str] = Header(default=None)):
+        """Changing the release needs the CANARY_ADMIN_TOKEN secret (header X-Admin-Token)."""
+        token = os.getenv("CANARY_ADMIN_TOKEN", "")
+        if not token:
+            raise HTTPException(status_code=403,
+                                detail="Canary admin is off: set CANARY_ADMIN_TOKEN on the host.")
+        if not x_admin_token or not secrets.compare_digest(x_admin_token, token):
+            raise HTTPException(status_code=401, detail="Invalid or missing X-Admin-Token.")
+
+    def canary_change(action, *args):
+        try:
+            action(*args)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=409, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
+        return app.state.canary.snapshot()
+
+    @app.get("/canary/status")
+    def canary_status():
+        """State, traffic split and per-variant request, error, latency and accuracy numbers."""
+        return app.state.canary.snapshot()
+
+    @app.post("/canary/feedback")
+    def canary_feedback(body: FeedbackRequest):
+        """Report the real price for an earlier prediction so each variant's error is scored."""
+        try:
+            return app.state.canary.feedback(body.request_id, body.actual_price_pkr)
+        except KeyError:
+            raise HTTPException(
+                status_code=404,
+                detail="Unknown or already used request_id (the last 2000 predictions are kept).")
+
+    @app.post("/canary/weight", dependencies=[Depends(require_admin)])
+    def canary_weight(body: WeightRequest):
+        return canary_change(app.state.canary.set_weight, body.weight)
+
+    @app.post("/canary/promote", dependencies=[Depends(require_admin)])
+    def canary_promote():
+        return canary_change(app.state.canary.promote)
+
+    @app.post("/canary/rollback", dependencies=[Depends(require_admin)])
+    def canary_rollback():
+        return canary_change(app.state.canary.rollback)
+
+    @app.post("/canary/reset", dependencies=[Depends(require_admin)])
+    def canary_reset():
+        return canary_change(app.state.canary.reset_stats)
 
     return app
 

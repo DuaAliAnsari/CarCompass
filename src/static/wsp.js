@@ -1,10 +1,10 @@
 const $ = (id) => document.getElementById(id);
 
-async function call(method, path, body) {
+async function call(method, path, body, extra = {}) {
   const started = performance.now();
   const res = await fetch(path, {
     method,
-    headers: body ? { "Content-Type": "application/json" } : {},
+    headers: body ? { "Content-Type": "application/json", ...extra } : extra,
     body: body ? JSON.stringify(body) : undefined,
   });
   let data = null;
@@ -113,7 +113,7 @@ async function runCompare(event) {
     const car = carFromForm();
     const [wspRes, routedRes] = await Promise.all([
       call("POST", "/predict", { ...car, predictor: "wsp" }),
-      call("POST", "/predict", { ...car, predictor: "routed" }),
+      call("POST", "/predict", { ...car, predictor: "routed" }, { "X-Canary-Force": "stable" }),
     ]);
 
     if (wspRes.status !== 200) {

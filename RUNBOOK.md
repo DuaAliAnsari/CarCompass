@@ -120,7 +120,10 @@ curl -s $URL/stats      # request count, average latency, errors (alias: /metric
 ```
 
 Healthy means: `model_loaded` is `true`, `app_version` is the tag you deployed,
-`/predict` returns a price inside its range, and `selected_model` is
+`/predict` returns a price inside its range, and `/health` shows `canary.state`. While a
+canary runs, a share of `/predict` calls is answered by the candidate (`variant:
+"candidate"`, `selected_model: "wsp_experiment"`). To check the stable router
+deterministically add the header `-H "X-Canary-Force: stable"`: `selected_model` is then
 `price_new_cars_2010plus` for cars from 2010 and `price_global_ab` for older cars.
 The test page at `$URL/` has a **Run all checks** button that does all of this.
 
@@ -165,6 +168,67 @@ To roll back only the **models** while keeping new code: revert the commit that 
 | Health check fails while logs look fine | path wrong or still loading models | set health check to `/health`; wait for free-tier cold start |
 | Old UI / no `/guide` or `/stats` page | old image (for example `v1.0-milestone1`) or an old branch | deploy `main` (Option A) or a tag built from current `main` (Option B) |
 | A request gets `422` | invalid input (e.g. year 1850, missing mileage) | expected; see `/docs` for the input rules |
+
+## 8. Canary release
+
+The service answers most requests with the **stable** router and a small share with the
+**candidate** (WSP blend). Full description: README, *Project Focus*. Dashboard: `$URL/canary`.
+
+**One-time setup on Render:** Environment → add `CANARY_ADMIN_TOKEN` (any long random
+string; never commit it). `CANARY_ENABLED` (default `1`) and `CANARY_WEIGHT` (default `10`)
+are in `render.yaml`. Changing an environment variable restarts the service, which also
+resets the counters and the release state to the configured weight.
+
+```bash
+URL=https://carcompass-51ei.onrender.com
+TOKEN=...   # the CANARY_ADMIN_TOKEN value
+curl -s $URL/canary/status                                            # state, split, per-variant stats
+make canary-traffic URL=$URL N=200                                    # send traffic, print the split
+curl -s -X POST $URL/canary/weight   -H "X-Admin-Token: $TOKEN" -H "Content-Type: application/json" -d '{"weight": 25}'
+curl -s -X POST $URL/canary/promote  -H "X-Admin-Token: $TOKEN"       # candidate answers everyone
+curl -s -X POST $URL/canary/rollback -H "X-Admin-Token: $TOKEN"       # stable answers everyone
+curl -s -X POST $URL/canary/reset    -H "X-Admin-Token: $TOKEN"       # clear counters between runs
+```
+
+**Deciding to promote.** Look at `/canary/status` after enough traffic (at least a few
+hundred candidate requests for latency and errors; accuracy needs real prices reported with
+`POST /canary/feedback`). Promote only if the candidate's error rate is not higher, its
+latency is acceptable (it also runs the LightGBM champion, so it is slower by design),
+`mean_divergence_pct` is small and, when feedback exists, its MAE is lower than stable's.
+
+**Automatic rollback.** After 20 candidate requests the controller rolls back by itself
+when a guardrail is broken (error rate > 5%, latency > 3 x stable + 100 ms, price gap to
+stable > 35%). `state` becomes `rolled_back` and `reason` says which guardrail fired; the
+release log on `/canary` shows it. A candidate that raises never reaches the user: stable
+answers (`canary_fallback: true`).
+
+**After a rollback.** Fix the candidate on a branch, release a new tag, then start a new
+canary with `POST /canary/weight`. A rolled-back or promoted state lives only in the running
+process, so a restart returns to `canary` at `CANARY_WEIGHT`: to make a rollback permanent,
+set `CANARY_ENABLED=0` (or `CANARY_WEIGHT=0`) in Render and redeploy.
+
+**Image-level canary (two tags behind nginx).** For rolling out a whole new image:
+
+```bash
+docker build --build-arg APP_VERSION=v2.0-milestone2 -t carcompass:stable .
+git switch <candidate-branch> && docker build --build-arg APP_VERSION=v3.0-final -t carcompass:candidate .
+make canary-up                                  # http://localhost:8080, 90% stable / 10% candidate
+python scripts/canary_traffic.py http://localhost:8080 --n 200
+make canary-down
+```
+
+The split is in `deploy/canary/nginx.conf` (`split_clients`); the `X-Served-By` response header
+shows which image answered. Roll back by setting the candidate share to `0%` and restarting the
+gateway. Both containers run with `CANARY_ENABLED=0` so only the image tag decides the model.
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `/canary/status` says `disabled`, reason "no candidate model is loaded" | `wsp_best.joblib` missing from the image | `make export-models`, commit, release a new tag |
+| `disabled`, reason "CANARY_ENABLED is off" | environment variable set to 0 | set it to `1` and redeploy |
+| Admin call returns 403 | `CANARY_ADMIN_TOKEN` not set on the host | set it in Render, redeploy |
+| Admin call returns 401 | wrong or missing `X-Admin-Token` header | send the exact token |
+| `rolled_back` right after a restart of traffic | a guardrail fired; read `reason` | fix the cause, then `POST /canary/weight` |
+| Observed share far from the weight | too few requests, or all calls share one `X-Client-Id` | send more calls with different ids |
 
 ## Live endpoint
 
