@@ -14,12 +14,11 @@ const GUIDE_PATHS = new Set([
   "/milestones",
   "/stats",
   "/metrics",
-  "/canary",
 ]);
 
 const path = location.pathname.replace(/\/$/, "") || "/";
 const onGuide = GUIDE_PATHS.has(path) || path.startsWith("/guide/");
-const onProduct = path === "/" || path === "/experiments" || path === "/system";
+const onProduct = path === "/" || path === "/experiments" || path === "/system" || path === "/canary";
 if (onGuide || path === "/wsp" || path === "/pipeline" || path === "/demo") {
   document.body.classList.add("guide-shell");
 }

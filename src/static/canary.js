@@ -51,7 +51,9 @@ async function refresh() {
   $("c-weight-chip").textContent = data.weight_pct + "% to candidate";
   $("c-share").textContent = data.observed_candidate_share_pct + "%";
   $("c-share-sub").textContent = "Active weight " + data.weight_pct + "% · " + data.reason;
-  $("c-bar").style.width = Math.min(100, data.observed_candidate_share_pct) + "%";
+  const share = Math.min(100, Number(data.observed_candidate_share_pct) || 0);
+  $("c-bar").style.width = share + "%";
+  $("c-bar").dataset.pct = share + "%";
   $("c-name").textContent = data.candidate;
   paintVariant("s", data.stable);
   paintVariant("k", data.candidate_stats);
