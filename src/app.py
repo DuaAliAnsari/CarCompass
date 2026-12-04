@@ -231,7 +231,7 @@ def create_app(model_dir: str | None = None, candidate=None) -> FastAPI:
         response.headers["X-Request-Id"] = request_id
         return result, art
 
-    @app.get("/health")
+    @app.api_route("/health", methods=["GET", "HEAD"])
     def health():
         router = app.state.router
         wsp = app.state.wsp
@@ -277,9 +277,59 @@ def create_app(model_dir: str | None = None, candidate=None) -> FastAPI:
             return page("monitor.html")
         return metrics_payload()
 
-    @app.get("/", include_in_schema=False)
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     def home():
         return page("index.html")
+
+    # ---- canary API (register before the /canary HTML page) -------------------------
+    def require_admin(x_admin_token: Optional[str] = Header(default=None)):
+        """Changing the release needs the CANARY_ADMIN_TOKEN secret (header X-Admin-Token)."""
+        token = os.getenv("CANARY_ADMIN_TOKEN", "")
+        if not token:
+            raise HTTPException(status_code=403,
+                                detail="Canary admin is off: set CANARY_ADMIN_TOKEN on the host.")
+        if not x_admin_token or not secrets.compare_digest(x_admin_token, token):
+            raise HTTPException(status_code=401, detail="Invalid or missing X-Admin-Token.")
+
+    def canary_change(action, *args):
+        try:
+            action(*args)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=409, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
+        return app.state.canary.snapshot()
+
+    @app.get("/canary/status")
+    def canary_status():
+        """State, traffic split and per-variant request, error, latency and accuracy numbers."""
+        return app.state.canary.snapshot()
+
+    @app.post("/canary/feedback")
+    def canary_feedback(body: FeedbackRequest):
+        """Report the real price for an earlier prediction so each variant's error is scored."""
+        try:
+            return app.state.canary.feedback(body.request_id, body.actual_price_pkr)
+        except KeyError:
+            raise HTTPException(
+                status_code=404,
+                detail="Unknown or already used request_id (the last 2000 predictions are kept).")
+
+    @app.post("/canary/weight", dependencies=[Depends(require_admin)])
+    def canary_weight(body: WeightRequest):
+        return canary_change(app.state.canary.set_weight, body.weight)
+
+    @app.post("/canary/promote", dependencies=[Depends(require_admin)])
+    def canary_promote():
+        return canary_change(app.state.canary.promote)
+
+    @app.post("/canary/rollback", dependencies=[Depends(require_admin)])
+    def canary_rollback():
+        return canary_change(app.state.canary.rollback)
+
+    @app.post("/canary/reset", dependencies=[Depends(require_admin)])
+    def canary_reset():
+        return canary_change(app.state.canary.reset_stats)
 
     @app.get("/guide", include_in_schema=False)
     def guide_page():
@@ -371,56 +421,6 @@ def create_app(model_dir: str | None = None, candidate=None) -> FastAPI:
         else:
             result["note"] = "Factors are the model's overall feature importance, not per-car."
         return result
-
-    # ---- canary release -------------------------------------------------------------
-    def require_admin(x_admin_token: Optional[str] = Header(default=None)):
-        """Changing the release needs the CANARY_ADMIN_TOKEN secret (header X-Admin-Token)."""
-        token = os.getenv("CANARY_ADMIN_TOKEN", "")
-        if not token:
-            raise HTTPException(status_code=403,
-                                detail="Canary admin is off: set CANARY_ADMIN_TOKEN on the host.")
-        if not x_admin_token or not secrets.compare_digest(x_admin_token, token):
-            raise HTTPException(status_code=401, detail="Invalid or missing X-Admin-Token.")
-
-    def canary_change(action, *args):
-        try:
-            action(*args)
-        except RuntimeError as exc:
-            raise HTTPException(status_code=409, detail=str(exc))
-        except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc))
-        return app.state.canary.snapshot()
-
-    @app.get("/canary/status")
-    def canary_status():
-        """State, traffic split and per-variant request, error, latency and accuracy numbers."""
-        return app.state.canary.snapshot()
-
-    @app.post("/canary/feedback")
-    def canary_feedback(body: FeedbackRequest):
-        """Report the real price for an earlier prediction so each variant's error is scored."""
-        try:
-            return app.state.canary.feedback(body.request_id, body.actual_price_pkr)
-        except KeyError:
-            raise HTTPException(
-                status_code=404,
-                detail="Unknown or already used request_id (the last 2000 predictions are kept).")
-
-    @app.post("/canary/weight", dependencies=[Depends(require_admin)])
-    def canary_weight(body: WeightRequest):
-        return canary_change(app.state.canary.set_weight, body.weight)
-
-    @app.post("/canary/promote", dependencies=[Depends(require_admin)])
-    def canary_promote():
-        return canary_change(app.state.canary.promote)
-
-    @app.post("/canary/rollback", dependencies=[Depends(require_admin)])
-    def canary_rollback():
-        return canary_change(app.state.canary.rollback)
-
-    @app.post("/canary/reset", dependencies=[Depends(require_admin)])
-    def canary_reset():
-        return canary_change(app.state.canary.reset_stats)
 
     return app
 
