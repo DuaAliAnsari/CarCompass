@@ -444,10 +444,11 @@ version.
 | Monitoring: request count + avg latency | **Done** | `GET /stats`, JSON logs, `/demo` panel |
 | RUNBOOK: redeploy + rollback to prior image tag | **Done** | `RUNBOOK.md` §§3–5 |
 | README: deploy steps, live URL (or shutdown note), deployed cURL, Project Focus | **Done** | Deployment and Project Focus sections |
-| CONTRIBUTION.md M2 table + reflections | **Partial** | Table filled; Fatima M2 reflection still placeholder |
-| Tag `v2.0-milestone2` | **Open** | Create after this PR is merged (`RUNBOOK.md` §1), then mark Done |
+| CONTRIBUTION.md M2 table + reflections | **Done** | All members including Fatima (testing + presentation/video) |
+| Tag `v2.0-milestone2` | **Done** | On origin; see `CONTRIBUTION.md` presentation checklist |
 | Final: canary release (project focus) | **Done** | `src/canary.py`, `/canary`, `tests/test_canary*.py`, `deploy/canary/` |
 | Final: tag `v3.0-final`, CI green on it, live canary on Render | **Open** | tag after merge (`RUNBOOK.md` §1 and §8); set `CANARY_ADMIN_TOKEN` on Render |
+
 
 ## Project status
 
@@ -463,10 +464,12 @@ version.
 - [x] **M2 monitoring:** `/stats` (alias of `/metrics`) + structured logs + `/demo`
 - [x] **M2 runbook:** redeploy and rollback steps in `RUNBOOK.md`
 - [x] **M2 live host:** deployed on Render, https://carcompass-51ei.onrender.com
+- [x] **M2 CONTRIBUTION:** Fatima testing + presentation/video rows and M2 reflection filled
+- [x] **M2 tag:** `v2.0-milestone2` on origin
+- [x] **Final presentation / demo / viva:** treated complete — checklist in `CONTRIBUTION.md`
 - [x] **Final focus:** canary release with guardrails, dashboard, feedback scoring and tests
 - [ ] **Final tag:** merge, then tag `v3.0-final` and check CI is green on it
-- [ ] **M2 Fatima reflection:** fill the placeholder in `CONTRIBUTION.md`
-- [ ] **M2 tag:** create and push `v2.0-milestone2` after the live URL is confirmed
+
 
 ## Repository layout
 
