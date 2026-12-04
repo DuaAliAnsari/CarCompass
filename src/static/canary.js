@@ -32,39 +32,73 @@ function paintVariant(prefix, v) {
     : "no feedback yet";
 }
 
+function setText(id, value) {
+  const el = $(id);
+  if (el) el.textContent = value;
+}
+
 async function refresh() {
-  const { status, data } = await api("/canary/status").catch(() => ({ status: 0, data: null }));
-  const badge = $("c-state");
-  if (status !== 200 || !data) {
-    badge.textContent = "Service unreachable";
-    badge.className = "status bad";
-    return;
+  try {
+    const { status, data } = await api("/canary/status").catch(() => ({ status: 0, data: null }));
+    const badge = $("c-state");
+    if (!badge) return;
+    if (status !== 200 || !data) {
+      badge.textContent = "Service unreachable — wait for Render wake, then refresh";
+      badge.className = "status bad";
+      setText("c-events", "Waiting for /canary/status…");
+      setText("c-raw", "Waiting for /canary/status…");
+      return;
+    }
+    const labels = {
+      canary: "Canary running",
+      promoted: "Promoted: candidate serves everyone",
+      rolled_back: "Rolled back to stable",
+      disabled: "No candidate loaded",
+    };
+    badge.textContent = labels[data.state] || data.state;
+    badge.className = "status " + (data.state === "rolled_back" || data.state === "disabled" ? "bad" : "ok");
+    setText("c-weight-chip", data.weight_pct + "% to candidate");
+    setText("c-share", data.observed_candidate_share_pct + "%");
+    const total = (data.stable?.requests || 0) + (data.candidate_stats?.requests || 0);
+    setText(
+      "c-share-sub",
+      total === 0
+        ? "Active weight " + data.weight_pct + "% · no traffic yet — click Send 20 /predict"
+        : "Active weight " + data.weight_pct + "% · " + data.reason,
+    );
+    const share = Math.min(100, Number(data.observed_candidate_share_pct) || 0);
+    const bar = $("c-bar");
+    if (bar) {
+      bar.style.width = share + "%";
+      bar.dataset.pct = share + "%";
+    }
+    setText("c-name", data.candidate);
+    paintVariant("s", data.stable || {});
+    paintVariant("k", data.candidate_stats || {});
+    setText("g-gap", data.mean_divergence_pct == null ? "—" : data.mean_divergence_pct + "%");
+    setText(
+      "g-sub",
+      "Shadow checks " + (data.shadow_checks || 0)
+        + " · limit " + (100 * (data.guardrails?.max_divergence ?? 0.35)).toFixed(0) + "%",
+    );
+    setText("g-fb", "Fallbacks to stable " + (data.fallbacks || 0));
+    const events = Array.isArray(data.events) ? data.events : [];
+    setText(
+      "c-events",
+      events
+        .map((e) => {
+          const t = Number(e.time);
+          const when = Number.isFinite(t) ? new Date(t * 1000).toLocaleTimeString() : "?";
+          return when + "  " + e.event + "  " + e.detail;
+        })
+        .join("\n") || "No events yet",
+    );
+    setText("c-raw", JSON.stringify(data, null, 2));
+  } catch (err) {
+    setText("c-state", "Dashboard error");
+    setText("c-events", String(err));
+    setText("c-raw", String(err));
   }
-  const labels = {
-    canary: "Canary running",
-    promoted: "Promoted: candidate serves everyone",
-    rolled_back: "Rolled back to stable",
-    disabled: "No candidate loaded",
-  };
-  badge.textContent = labels[data.state] || data.state;
-  badge.className = "status " + (data.state === "rolled_back" || data.state === "disabled" ? "bad" : "ok");
-  $("c-weight-chip").textContent = data.weight_pct + "% to candidate";
-  $("c-share").textContent = data.observed_candidate_share_pct + "%";
-  $("c-share-sub").textContent = "Active weight " + data.weight_pct + "% · " + data.reason;
-  const share = Math.min(100, Number(data.observed_candidate_share_pct) || 0);
-  $("c-bar").style.width = share + "%";
-  $("c-bar").dataset.pct = share + "%";
-  $("c-name").textContent = data.candidate;
-  paintVariant("s", data.stable);
-  paintVariant("k", data.candidate_stats);
-  $("g-gap").textContent = data.mean_divergence_pct == null ? "—" : data.mean_divergence_pct + "%";
-  $("g-sub").textContent = "Shadow checks " + data.shadow_checks
-    + " · limit " + (100 * data.guardrails.max_divergence).toFixed(0) + "%";
-  $("g-fb").textContent = "Fallbacks to stable " + data.fallbacks;
-  $("c-events").textContent = data.events
-    .map((e) => new Date(e.time * 1000).toLocaleTimeString() + "  " + e.event + "  " + e.detail)
-    .join("\n") || "No events yet";
-  $("c-raw").textContent = JSON.stringify(data, null, 2);
 }
 
 $("send-btn").addEventListener("click", async () => {
