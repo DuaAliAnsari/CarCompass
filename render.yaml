@@ -13,4 +13,11 @@ services:
     # Do not set dockerCommand — Dockerfile CMD already binds 0.0.0.0:$PORT.
     envVars:
       - key: APP_VERSION
-        value: v2.0-milestone2   # label shown by /health; keep equal to the release tag
+        value: v3.0-final        # label shown by /health; keep equal to the release tag
+      # Canary release of the WSP candidate model (src/canary.py, page /canary)
+      - key: CANARY_ENABLED
+        value: "1"
+      - key: CANARY_WEIGHT
+        value: "10"              # % of routed traffic that goes to the candidate
+      - key: CANARY_ADMIN_TOKEN  # secret for /canary/promote|rollback|weight|reset
+        sync: false              # Render asks for the value; never commit it

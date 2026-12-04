@@ -1,0 +1,2205 @@
+{
+  "version": "20261104-155509",
+  "run_id": "4e9f87264a2c46d2af7b34e65a604247",
+  "model": "lightgbm",
+  "run_name": "lgbm_900_lr02",
+  "params": {
+    "n_estimators": 900,
+    "learning_rate": 0.02,
+    "num_leaves": 127
+  },
+  "metrics": {
+    "mae_pkr": 364473.567083739,
+    "mdape": 0.06322631064290471,
+    "interval_coverage": 0.798500433291888
+  },
+  "metrics_by_source": {
+    "pakistan_used_cars": {
+      "rows": 11559,
+      "mae_pkr": 414528.1541834164,
+      "mdape": 0.06497949348448269
+    },
+    "pakwheels_2022": {
+      "rows": 14982,
+      "mae_pkr": 325855.16017643886,
+      "mdape": 0.061892160300546104
+    }
+  },
+  "q10": -0.13912078015363108,
+  "q90": 0.14364725106712833,
+  "data_hash": "d3a726348e1c",
+  "git_commit": "7a29be49fbc53a2ed129d35b657c4b9f1bf6a57a",
+  "importances": [
+    {
+      "feature": "year",
+      "importance": 0.6789
+    },
+    {
+      "feature": "engine_cc",
+      "importance": 0.3636
+    },
+    {
+      "feature": "transmission",
+      "importance": 0.1016
+    },
+    {
+      "feature": "make",
+      "importance": 0.0966
+    },
+    {
+      "feature": "model",
+      "importance": 0.0465
+    },
+    {
+      "feature": "mileage",
+      "importance": 0.01
+    },
+    {
+      "feature": "city",
+      "importance": 0.0094
+    },
+    {
+      "feature": "fuel",
+      "importance": 0.006
+    }
+  ],
+  "defaults": {
+    "global": {
+      "engine_cc": 1300.0,
+      "transmission": "Automatic",
+      "fuel": "Petrol",
+      "city": "Lahore"
+    },
+    "by_model": {
+      "Adam|Revo": {
+        "engine_cc": 2800.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Audi|A3": {
+        "engine_cc": 1200.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Audi|A4": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Audi|A5": {
+        "engine_cc": 1400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Audi|A6": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Audi|E-Tron": {
+        "engine_cc": 61.5,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Islamabad"
+      },
+      "Audi|Q3": {
+        "engine_cc": 1400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Audi|Q7": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Baic|Bj40": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Bmw|3": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Bmw|5": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Bmw|7": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Bmw|I4": {
+        "engine_cc": 84.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Bmw|I5": {
+        "engine_cc": 81.2,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Bmw|I8": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Bmw|Ix": {
+        "engine_cc": 71.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Bmw|Ix3": {
+        "engine_cc": 73.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Bmw|X1": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Bmw|X3": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Bmw|X5": {
+        "engine_cc": 2800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Byd|Atto": {
+        "engine_cc": 59.25,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Byd|Seal": {
+        "engine_cc": 82.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Cadillac|Escalade": {
+        "engine_cc": 6200.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Changan|A800": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Faisalabad"
+      },
+      "Changan|Alsvin": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Changan|Gilgit": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Changan|Kaghan": {
+        "engine_cc": 1150.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Changan|Kalam": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Cng",
+        "city": "Multan"
+      },
+      "Changan|Kalash": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Sindh"
+      },
+      "Changan|Karvaan": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Changan|M8": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Mardan"
+      },
+      "Changan|M9": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Changan|Oshan": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Chery|Qq": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Chery|Tiggo": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Chevrolet|Aveo": {
+        "engine_cc": 1400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Chevrolet|Exclusive": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Chevrolet|Joy": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Chevrolet|Optra": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Chevrolet|Spark": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Chrysler|300": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Daehan|Shehzore": {
+        "engine_cc": 2600.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Punjab"
+      },
+      "Daewoo|Cielo": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Daewoo|Racer": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Daihatsu|Atrai": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Daihatsu|Bego": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Daihatsu|Boon": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Daihatsu|Cast": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Daihatsu|Charade": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Daihatsu|Copen": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Daihatsu|Cuore": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Daihatsu|Esse": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Daihatsu|Hijet": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Daihatsu|Mira": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Daihatsu|Move": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Daihatsu|Other": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Daihatsu|Rocky": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Daihatsu|Taft": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Daihatsu|Tanto": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Daihatsu|Terios": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Daihatsu|Thor": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Daihatsu|Wake": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Deepal|L07": {
+        "engine_cc": 66.8,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Dfsk|C37": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Dfsk|Glory": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Dodge|Ram": {
+        "engine_cc": 5700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Faw|Carrier": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Faw|Sirius": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Faw|V2": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Faw|X-Pv": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Fiat|Uno": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Ford|F": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Ford|Mustang": {
+        "engine_cc": 4775.5,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Ford|Ranger": {
+        "engine_cc": 3200.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Karachi"
+      },
+      "Gmc|Sierra": {
+        "engine_cc": 6200.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Un-Registered"
+      },
+      "Haval|H6": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Haval|Jolion": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Honda|Accord": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Acty": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Airwave": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Br-V": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|City": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Civic": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Cr-V": {
+        "engine_cc": 2400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Cr-Z": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Cross": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Ferio": {
+        "engine_cc": 1600.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Fit": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Honda|Freed": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Honda|Grace": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Honda|Hr-V": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Insight": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Honda|Inspire": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Jade": {
+        "engine_cc": 1496.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Honda|Life": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|N Box": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Honda|N One": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|N Wgn": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Honda|N-Van": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Honda|Other": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|S660": {
+        "engine_cc": 660.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Honda|Spike": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Honda|Stream": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Thats": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Vamos": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Honda|Vezel": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Honda|Zest": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Hyundai|Elantra": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Hyundai|Excel": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Hyundai|H-100": {
+        "engine_cc": 2600.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Lahore"
+      },
+      "Hyundai|Other": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Hyundai|Santa": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Hyundai|Santro": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Hyundai|Shehzore": {
+        "engine_cc": 2600.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Lahore"
+      },
+      "Hyundai|Sonata": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Hyundai|Terracan": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Hyundai|Tucson": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Isuzu|D-Max": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Isuzu|Nkr": {
+        "engine_cc": 2800.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Punjab"
+      },
+      "Isuzu|Other": {
+        "engine_cc": 1800.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Karachi"
+      },
+      "Jac|T6": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Un-Registered"
+      },
+      "Jac|T9": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Un-Registered"
+      },
+      "Jac|X200": {
+        "engine_cc": 2800.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Punjab"
+      },
+      "Jeep|Cherokee": {
+        "engine_cc": 4000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Jeep|Cj": {
+        "engine_cc": 2100.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Jeep|Gladiator": {
+        "engine_cc": 3600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Jeep|M": {
+        "engine_cc": 2000.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Karachi"
+      },
+      "Jeep|Wrangler": {
+        "engine_cc": 4000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Jetour|Dashing": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Jw|Forland": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Kia|Carnival": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Kia|Classic": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Kia|Grand": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Kia|Picanto": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Kia|Pride": {
+        "engine_cc": 1100.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Kia|Rio": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Sindh"
+      },
+      "Kia|Sorento": {
+        "engine_cc": 2400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Kia|Spectra": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Kia|Sportage": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Kia|Stonic": {
+        "engine_cc": 1400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Land Rover|Defender": {
+        "engine_cc": 2400.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Land Rover|Discovery": {
+        "engine_cc": 3400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Land Rover|Freelander": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Land Rover|Range Rover": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Lexus|Ct200H": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Lexus|Ls": {
+        "engine_cc": 4300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Lexus|Lx": {
+        "engine_cc": 5700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Lexus|Nx": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Karachi"
+      },
+      "Lexus|Other": {
+        "engine_cc": 4461.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Lexus|Rx": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Lexus|Ux": {
+        "engine_cc": 55.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Master|Foton": {
+        "engine_cc": 2800.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Lahore"
+      },
+      "Mazda|323": {
+        "engine_cc": 1450.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Mazda|626": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mazda|Axela": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mazda|Azwagon": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mazda|B2200": {
+        "engine_cc": 2200.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Mazda|Carol": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mazda|Flair": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mazda|Rx8": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mazda|Scrum": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mazda|Titan": {
+        "engine_cc": 3500.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|200": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|A": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|C": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|Cla": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|Clk": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|Cls": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mercedes Benz|E": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|Eqc": {
+        "engine_cc": 80.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Mercedes Benz|Eqs": {
+        "engine_cc": 107.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Mercedes Benz|G": {
+        "engine_cc": 4000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Mercedes Benz|Gla": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|S": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mercedes Benz|Slk": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mercedes Benz|Smart": {
+        "engine_cc": 750.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Mg|4": {
+        "engine_cc": 64.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Mg|Hs": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mg|Midget": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Mg|Other": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mg|Zs": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mini|Cooper": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Mitsubishi|Colt": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mitsubishi|Ek": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Mitsubishi|Galant": {
+        "engine_cc": 1800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Mitsubishi|I": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mitsubishi|L200": {
+        "engine_cc": 2450.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Mitsubishi|L300": {
+        "engine_cc": 2500.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Punjab"
+      },
+      "Mitsubishi|Lancer": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mitsubishi|Minica": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mitsubishi|Minicab": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mitsubishi|Mirage": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mitsubishi|Other": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Mitsubishi|Pajero": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Mitsubishi|Rvr": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Mitsubishi|Shogun": {
+        "engine_cc": 2800.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Mitsubishi|Toppo": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Nissan|350Z": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Ad": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Ariya": {
+        "engine_cc": 66.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Nissan|Blue": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Bluebird": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Caravan": {
+        "engine_cc": 2400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Nissan|Cefiro": {
+        "engine_cc": 2300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Clipper": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Nissan|Dayz": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Nissan|Juke": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Nissan|Kicks": {
+        "engine_cc": 1200.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Nissan|Kix": {
+        "engine_cc": 930.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Nissan|Leaf": {
+        "engine_cc": 242.5,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Nissan|March": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Moco": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Nissan|Navara": {
+        "engine_cc": 2500.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Nissan|Note": {
+        "engine_cc": 1200.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Nissan|Other": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Nissan|Otti": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Nissan|Path": {
+        "engine_cc": 2550.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Nissan|Patrol": {
+        "engine_cc": 4500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Pickup": {
+        "engine_cc": 2300.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Nissan|Pino": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Roox": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Nissan|Safari": {
+        "engine_cc": 4200.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Nissan|Sakura": {
+        "engine_cc": 200.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Nissan|Serena": {
+        "engine_cc": 1200.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Nissan|Skyline": {
+        "engine_cc": 3500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Nissan|Sunny": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Nissan|Tiida": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Sindh"
+      },
+      "Nissan|Wingroad": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Nissan|X": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Others|Other": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Peugeot|2008": {
+        "engine_cc": 1200.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Porsche|Cayenne": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Porsche|Panamera": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Porsche|Taycan": {
+        "engine_cc": 81.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Power|Mini": {
+        "engine_cc": 1100.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Prince|K01": {
+        "engine_cc": 997.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Prince|K07": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Prince|Pearl": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Proton|Saga": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Proton|X70": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Roma|Family": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Seres|3": {
+        "engine_cc": 54.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Islamabad"
+      },
+      "Sogo|Double": {
+        "engine_cc": 2500.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Karachi"
+      },
+      "Sogo|Pickup": {
+        "engine_cc": 900.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Ssangyong|Rexton": {
+        "engine_cc": 2700.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Lahore"
+      },
+      "Ssangyong|Stavic": {
+        "engine_cc": 2700.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Sindh"
+      },
+      "Subaru|Dias": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Subaru|Other": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Subaru|Pleo": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Subaru|R2": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Subaru|Sambar": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Subaru|Stella": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Alto": {
+        "engine_cc": 660.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Suzuki|Apv": {
+        "engine_cc": 1600.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Baleno": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Bolan": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Carry": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Cervo": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Ciaz": {
+        "engine_cc": 1400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Suzuki|Cultus": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Every": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Fx": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Hustler": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Suzuki|Jimny": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Suzuki|Kei": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Khyber": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Kizashi": {
+        "engine_cc": 2400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Liana": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Margalla": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Mega": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Mehran": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Mr": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "Suzuki|Palette": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Suzuki|Potohar": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Ravi": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Sj410": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Faisalabad"
+      },
+      "Suzuki|Solio": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Suzuki|Spacia": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Suzuki|Swift": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Suzuki|Vitara": {
+        "engine_cc": 1600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Suzuki|Wagon R": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Suzuki|Xbee": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Tesla|Model": {
+        "engine_cc": 75.0,
+        "transmission": "Automatic",
+        "fuel": "Electric",
+        "city": "Un-Registered"
+      },
+      "Toyota|4": {
+        "engine_cc": 2700.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Toyota|86": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Allion": {
+        "engine_cc": 1550.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Alphard": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Toyota|Aqua": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Toyota|Avanza": {
+        "engine_cc": 1500.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Aygo": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|B": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Belta": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|C-Hr": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Toyota|Cami": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Camry": {
+        "engine_cc": 2400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Coaster": {
+        "engine_cc": 4000.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Lahore"
+      },
+      "Toyota|Corolla": {
+        "engine_cc": 1300.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Corona": {
+        "engine_cc": 1600.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Cressida": {
+        "engine_cc": 2400.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Crown": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Duet": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Esquire": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Punjab"
+      },
+      "Toyota|Estima": {
+        "engine_cc": 2400.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Fj": {
+        "engine_cc": 4000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Fortuner": {
+        "engine_cc": 2700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Harrier": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Karachi"
+      },
+      "Toyota|Hiace": {
+        "engine_cc": 2700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Hilux": {
+        "engine_cc": 2800.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Toyota|Iq": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Sindh"
+      },
+      "Toyota|Isis": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Ist": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Land Cruiser": {
+        "engine_cc": 4600.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Lite": {
+        "engine_cc": 1650.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Sindh"
+      },
+      "Toyota|Lucida": {
+        "engine_cc": 2200.0,
+        "transmission": "Automatic",
+        "fuel": "Diesel",
+        "city": "Karachi"
+      },
+      "Toyota|Mark": {
+        "engine_cc": 2500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Noah": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Toyota|Other": {
+        "engine_cc": 1650.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Passo": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Pickup": {
+        "engine_cc": 2700.0,
+        "transmission": "Manual",
+        "fuel": "Diesel",
+        "city": "Islamabad"
+      },
+      "Toyota|Pixis": {
+        "engine_cc": 660.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Toyota|Platz": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Porte": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Prado": {
+        "engine_cc": 2700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Premio": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Prius": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Islamabad"
+      },
+      "Toyota|Probox": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Ractis": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Raize": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Toyota|Raum": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Rav4": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Roomy": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Un-Registered"
+      },
+      "Toyota|Rush": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Sienta": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Toyota|Starlet": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Sindh"
+      },
+      "Toyota|Succeed": {
+        "engine_cc": 1500.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Surf": {
+        "engine_cc": 3000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Tacoma": {
+        "engine_cc": 3750.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Tank": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Town": {
+        "engine_cc": 1800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Tundra": {
+        "engine_cc": 5700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Verossa": {
+        "engine_cc": 2000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Karachi"
+      },
+      "Toyota|Vitz": {
+        "engine_cc": 1000.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Toyota|Voxy": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Hybrid",
+        "city": "Un-Registered"
+      },
+      "Toyota|Wish": {
+        "engine_cc": 1800.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      },
+      "Toyota|Yaris": {
+        "engine_cc": 1300.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "United|Alpha": {
+        "engine_cc": 1000.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Punjab"
+      },
+      "United|Bravo": {
+        "engine_cc": 800.0,
+        "transmission": "Manual",
+        "fuel": "Petrol",
+        "city": "Lahore"
+      },
+      "Volkswagen|Beetle": {
+        "engine_cc": 1700.0,
+        "transmission": "Automatic",
+        "fuel": "Petrol",
+        "city": "Islamabad"
+      }
+    }
+  },
+  "era": {
+    "split_year": 2010,
+    "models": {
+      "pre2010": {
+        "file": "price_model_pre2010.joblib",
+        "rows_train": 28782,
+        "rows_test": 8512,
+        "q10": -0.19848158205877267,
+        "q90": 0.21192540827857917,
+        "metrics": {
+          "mae_pkr": 255138.21885049465,
+          "mdape": 0.09714621037717587,
+          "interval_coverage": 0.8054511278195489
+        },
+        "run_id": "ccc17a9af881417fa633aaa0ea76a339"
+      },
+      "2010plus": {
+        "file": "price_model_2010plus.joblib",
+        "rows_train": 61824,
+        "rows_test": 18029,
+        "q10": -0.11312657710654576,
+        "q90": 0.11409404788500592,
+        "metrics": {
+          "mae_pkr": 404253.0589919566,
+          "mdape": 0.05144195723775514,
+          "interval_coverage": 0.8020966221088247
+        },
+        "run_id": "991edda1db9e44a3a9d39ae8a47ba7b6"
+      }
+    },
+    "combined_metrics": {
+      "mae_pkr": 356430.2369700236,
+      "mdape": 0.06258946478510545
+    },
+    "era_better": true
+  },
+  "quantile_check": {
+    "coverage": 0.7991786292905316,
+    "median_relative_width": 0.27350263779476425,
+    "champion_residual_method_coverage": 0.798500433291888
+  }
+}

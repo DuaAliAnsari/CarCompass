@@ -2,6 +2,7 @@ const NAV = [
   ["/", "Estimate"],
   ["/experiments", "Experiments"],
   ["/system", "Models"],
+  ["/canary", "Canary"],
 ];
 
 const GUIDE_PATHS = new Set([
@@ -18,7 +19,7 @@ const GUIDE_PATHS = new Set([
 
 const path = location.pathname.replace(/\/$/, "") || "/";
 const onGuide = GUIDE_PATHS.has(path) || path.startsWith("/guide/");
-const onProduct = path === "/" || path === "/experiments" || path === "/system";
+const onProduct = path === "/" || path === "/experiments" || path === "/system" || path === "/canary";
 if (onGuide || path === "/wsp" || path === "/pipeline" || path === "/demo") {
   document.body.classList.add("guide-shell");
 }
@@ -58,6 +59,7 @@ if (onGuide || path === "/wsp" || path === "/pipeline" || path === "/demo") {
     ["/guide/monitor", "Monitoring"],
     ["/guide/checks", "Checks"],
     ["/guide/wsp", "WSP"],
+    ["/canary", "Canary"],
   ];
   sub.innerHTML = links.map(([href, label]) => {
     const active =

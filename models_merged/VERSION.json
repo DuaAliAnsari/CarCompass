@@ -1,0 +1,128 @@
+{
+  "version": "20261104-155509",
+  "champion": {
+    "run_name": "lgbm_900_lr02",
+    "model": "lightgbm",
+    "params": {
+      "n_estimators": 900,
+      "learning_rate": 0.02,
+      "num_leaves": 127
+    },
+    "metrics": {
+      "mae_pkr": 364473.567083739,
+      "mdape": 0.06322631064290471,
+      "interval_coverage": 0.798500433291888
+    },
+    "metrics_by_source": {
+      "pakistan_used_cars": {
+        "rows": 11559,
+        "mae_pkr": 414528.1541834164,
+        "mdape": 0.06497949348448269
+      },
+      "pakwheels_2022": {
+        "rows": 14982,
+        "mae_pkr": 325855.16017643886,
+        "mdape": 0.061892160300546104
+      }
+    },
+    "mlflow_run_id": "4e9f87264a2c46d2af7b34e65a604247",
+    "file": "price_model.joblib"
+  },
+  "data_hash": "d3a726348e1c",
+  "git_commit": "7a29be49fbc53a2ed129d35b657c4b9f1bf6a57a",
+  "era_models": {
+    "split_year": 2010,
+    "better_than_global": true,
+    "files": {
+      "pre2010": "price_model_pre2010.joblib",
+      "2010plus": "price_model_2010plus.joblib"
+    }
+  },
+  "registered_model": null,
+  "all_runs": [
+    {
+      "run_name": "baseline_median",
+      "model": "baseline",
+      "mae_pkr": 2266194.298036906,
+      "mdape": 0.47560975609756073,
+      "interval_coverage": 0.8036245808371952
+    },
+    {
+      "run_name": "baseline_mean",
+      "model": "baseline",
+      "mae_pkr": 2266708.296537283,
+      "mdape": 0.47477124175693813,
+      "interval_coverage": 0.8036245808371952
+    },
+    {
+      "run_name": "baseline_q40",
+      "model": "baseline",
+      "mae_pkr": 2306624.813879853,
+      "mdape": 0.4866197183098589,
+      "interval_coverage": 0.8036245808371952
+    },
+    {
+      "run_name": "ridge_alpha_01",
+      "model": "ridge",
+      "mae_pkr": 1239087.8627164993,
+      "mdape": 0.21910440559590583,
+      "interval_coverage": 0.796804943295279
+    },
+    {
+      "run_name": "ridge_alpha_1",
+      "model": "ridge",
+      "mae_pkr": 1239087.8317789894,
+      "mdape": 0.21910427078839384,
+      "interval_coverage": 0.796804943295279
+    },
+    {
+      "run_name": "ridge_alpha_10",
+      "model": "ridge",
+      "mae_pkr": 1239087.5336223913,
+      "mdape": 0.21910301464810325,
+      "interval_coverage": 0.796804943295279
+    },
+    {
+      "run_name": "rf_100_depth12",
+      "model": "random_forest",
+      "mae_pkr": 450772.4425789355,
+      "mdape": 0.08046630299614137,
+      "interval_coverage": 0.7985757884028484
+    },
+    {
+      "run_name": "rf_200_depth16",
+      "model": "random_forest",
+      "mae_pkr": 382680.58795844344,
+      "mdape": 0.06825035287181783,
+      "interval_coverage": 0.801326249952903
+    },
+    {
+      "run_name": "rf_300_depth20",
+      "model": "random_forest",
+      "mae_pkr": 365124.3547110335,
+      "mdape": 0.0647381859176898,
+      "interval_coverage": 0.7995554048453336
+    },
+    {
+      "run_name": "lgbm_300",
+      "model": "lightgbm",
+      "mae_pkr": 414064.63020570396,
+      "mdape": 0.07192196620354649,
+      "interval_coverage": 0.7993293395124524
+    },
+    {
+      "run_name": "lgbm_600_lr03",
+      "model": "lightgbm",
+      "mae_pkr": 376845.1329823905,
+      "mdape": 0.06558670069692721,
+      "interval_coverage": 0.8011755397309822
+    },
+    {
+      "run_name": "lgbm_900_lr02",
+      "model": "lightgbm",
+      "mae_pkr": 364473.567083739,
+      "mdape": 0.06322631064290471,
+      "interval_coverage": 0.798500433291888
+    }
+  ]
+}

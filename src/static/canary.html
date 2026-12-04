@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canary release · CarCompass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css?v=ui9">
+</head>
+<body>
+<main class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Project focus · canary release</p>
+    <h1>A new model, on a small share of traffic first.</h1>
+    <p class="lede">Stable still answers most requests. The WSP blend gets a sticky slice of clients while we watch latency, errors, and price gap — then promote or roll back.</p>
+    <p class="hero-status"><span id="c-state" class="status">Checking…</span></p>
+    <div class="hero-ctas canary-ctas" role="navigation" aria-label="Product pages">
+      <a class="btn" href="/#estimate">Estimate <span class="arr" aria-hidden="true">></span></a>
+      <a class="btn ghost-btn" href="/experiments">Experiments <span class="arr" aria-hidden="true">></span></a>
+      <a class="btn ghost-btn" href="/system">Models <span class="arr" aria-hidden="true">></span></a>
+    </div>
+  </header>
+
+  <section class="dash-board" aria-label="Canary split">
+    <article class="dash-tile">
+      <div class="dash-tile-top"><b>Traffic split</b><span class="dash-chip" id="c-weight-chip">—</span></div>
+      <p class="dash-label">Candidate share (observed)</p>
+      <p class="dash-value" id="c-share">—</p>
+      <p class="dash-sub" id="c-share-sub">Configured weight —</p>
+      <div class="prog-track" aria-hidden="true" style="margin-top:auto">
+        <span class="prog-fill" id="c-bar" style="width:0%"></span>
+        <span class="prog-end">100%</span>
+      </div>
+    </article>
+
+    <article class="dash-tile">
+      <div class="dash-tile-top"><b>Stable</b><span class="dash-chip ok">production</span></div>
+      <p class="dash-label">Requests</p>
+      <p class="dash-value" id="s-req">—</p>
+      <ul class="dash-list">
+        <li><span>avg latency</span><b id="s-lat">—</b></li>
+        <li><span>p95 latency</span><b id="s-p95">—</b></li>
+        <li><span>error rate</span><b id="s-err">—</b></li>
+        <li><span>error vs real price</span><b id="s-mae">—</b></li>
+      </ul>
+    </article>
+
+    <article class="dash-tile">
+      <div class="dash-tile-top"><b>Candidate</b><span class="dash-chip" id="c-name">—</span></div>
+      <p class="dash-label">Requests</p>
+      <p class="dash-value" id="k-req">—</p>
+      <ul class="dash-list">
+        <li><span>avg latency</span><b id="k-lat">—</b></li>
+        <li><span>p95 latency</span><b id="k-p95">—</b></li>
+        <li><span>error rate</span><b id="k-err">—</b></li>
+        <li><span>error vs real price</span><b id="k-mae">—</b></li>
+      </ul>
+    </article>
+
+    <article class="dash-tile">
+      <div class="dash-tile-top"><b>Safety</b><a class="dash-go" href="/docs" title="API docs">></a></div>
+      <p class="dash-label">Mean gap, candidate vs stable</p>
+      <p class="dash-value" id="g-gap">—</p>
+      <p class="dash-sub" id="g-sub">Shadow checks —</p>
+      <p class="dash-sub" id="g-fb">Fallbacks —</p>
+      <div class="dash-mini-bars tone-ok" aria-hidden="true">
+        <span style="height:36%"></span>
+        <span style="height:52%"></span>
+        <span style="height:68%" class="is-on"></span>
+        <span style="height:84%" class="is-on"></span>
+      </div>
+    </article>
+  </section>
+
+  <section class="dash-board dash-board-2" style="margin-top:14px" aria-label="Canary actions">
+    <article class="prog-card">
+      <div class="prog-card-top">
+        <b>Try it</b>
+        <span class="dash-chip ok">live</span>
+      </div>
+      <p class="dash-label">Send 20 estimates, each from a different client</p>
+      <p class="dash-value" style="font-size:clamp(22px,2.6vw,28px)">20 calls</p>
+      <p class="dash-sub">Each request gets a fresh <code>X-Client-Id</code>, so the sticky split follows the weight.</p>
+      <div class="dash-actions" style="margin-top:16px">
+        <button type="button" class="btn" id="send-btn">Send 20 /predict <span class="arr" aria-hidden="true">></span></button>
+      </div>
+      <p class="note" id="send-note" style="margin-top:12px">Watch the tiles update after the burst.</p>
+      <a class="prog-foot" href="/#estimate"><span>Open Estimate</span><span class="arr" aria-hidden="true">></span></a>
+    </article>
+
+    <article class="prog-card">
+      <div class="prog-card-top">
+        <b>Release controls</b>
+        <span class="dash-chip">admin</span>
+      </div>
+      <p class="dash-label">Needs the host <code>CANARY_ADMIN_TOKEN</code></p>
+      <div class="fields canary-fields" style="margin-top:14px">
+        <label>
+          Admin token
+          <input id="tok" type="password" placeholder="X-Admin-Token" autocomplete="off">
+        </label>
+        <label>
+          Candidate weight %
+          <input id="w-in" type="number" min="0" max="100" value="10">
+        </label>
+      </div>
+      <div class="dash-actions canary-actions" style="margin-top:14px">
+        <button type="button" class="btn ghost-btn" data-act="weight">Set weight</button>
+        <button type="button" class="btn ghost-btn" data-act="promote">Promote</button>
+        <button type="button" class="btn ghost-btn" data-act="rollback">Roll back</button>
+        <button type="button" class="btn ghost-btn" data-act="reset">Reset counters</button>
+      </div>
+      <p class="note" id="act-note" style="margin-top:12px"></p>
+      <a class="prog-foot" href="/system"><span>See loaded models</span><span class="arr" aria-hidden="true">></span></a>
+    </article>
+  </section>
+
+  <section class="stack" style="margin-top:14px" aria-label="Canary logs">
+    <article class="dash-tile" style="min-height:0">
+      <div class="dash-tile-top">
+        <b>Release log</b>
+        <a class="dash-go" href="/canary/status" title="GET /canary/status">></a>
+      </div>
+      <p class="dash-sub" style="margin-top:6px">Recent promote / rollback / weight events</p>
+      <pre id="c-events" class="wsp-raw" style="max-height:160px; margin-top:12px">Loading…</pre>
+    </article>
+    <article class="dash-tile" style="min-height:0">
+      <div class="dash-tile-top">
+        <b>Raw JSON</b>
+        <span class="dash-chip">/canary/status</span>
+      </div>
+      <p class="dash-sub" style="margin-top:6px">Same payload the dashboard polls</p>
+      <pre id="c-raw" class="wsp-raw" style="max-height:260px; margin-top:12px">Loading…</pre>
+    </article>
+  </section>
+</main>
+<script src="/assets/site.js?v=ui9"></script>
+<script src="/assets/canary.js?v=ui10"></script>
+</body>
+</html>

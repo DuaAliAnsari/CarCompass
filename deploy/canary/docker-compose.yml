@@ -1,0 +1,24 @@
+# Two image tags behind one door. Build the images first:
+#   docker build --build-arg APP_VERSION=v2.0-milestone2 -t carcompass:stable .
+#   docker build --build-arg APP_VERSION=v3.0-canary     -t carcompass:candidate .
+# or pull them from GHCR (ghcr.io/duaaliansari/carcompass:<tag>) and change `image:`.
+#
+#   docker compose -f deploy/canary/docker-compose.yml up -d
+#   python scripts/canary_traffic.py http://localhost:8080 --n 200
+#   curl -i -s -X POST localhost:8080/predict -H 'Content-Type: application/json' \
+#     -d '{"make":"Toyota","model":"Corolla","year":2016,"mileage":75000}' | grep -i x-served-by
+#
+# Each container still runs its own in-app canary controller; set CANARY_ENABLED=0 so
+# the two layers do not mix and the image tag alone decides the model.
+services:
+  stable:
+    image: carcompass:stable
+    environment: {PORT: "8000", CANARY_ENABLED: "0"}
+  candidate:
+    image: carcompass:candidate
+    environment: {PORT: "8000", CANARY_ENABLED: "0"}
+  gateway:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [stable, candidate]
