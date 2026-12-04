@@ -2,6 +2,7 @@ const NAV = [
   ["/", "Estimate"],
   ["/experiments", "Experiments"],
   ["/system", "Models"],
+  ["/canary", "Canary"],
 ];
 
 const GUIDE_PATHS = new Set([
@@ -58,6 +59,7 @@ if (onGuide || path === "/wsp" || path === "/pipeline" || path === "/demo") {
     ["/guide/monitor", "Monitoring"],
     ["/guide/checks", "Checks"],
     ["/guide/wsp", "WSP"],
+    ["/canary", "Canary"],
   ];
   sub.innerHTML = links.map(([href, label]) => {
     const active =
